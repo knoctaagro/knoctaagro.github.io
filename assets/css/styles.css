@@ -264,16 +264,11 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }
 
 .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--forest); }
 .brand__mark {
-  width: 42px;
-  height: 42px;
+  width: 37px;
+  height: 44px;
   flex: none;
-  border-radius: 50%;
-  background: var(--forest);
-  display: grid;
-  place-items: center;
-  box-shadow: inset 0 0 0 2px rgba(246, 185, 59, .55);
+  object-fit: contain;
 }
-.brand__mark svg { width: 24px; height: 24px; color: var(--yellow); }
 .brand__name {
   font-family: var(--font-display);
   font-size: 1.42rem;
@@ -290,6 +285,7 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }
   text-transform: uppercase;
   color: var(--muted);
   margin-top: 4px;
+  white-space: nowrap;
 }
 
 .nav { display: none; align-items: center; gap: 4px; }
@@ -417,8 +413,9 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }
   .nav__link { padding: .5rem .5rem; font-size: .87rem; }
   .header__cta { padding: .8rem 1.05rem; font-size: .88rem; white-space: nowrap; }
   .header__cta svg { width: 18px; height: 18px; }
-  .brand__name { font-size: 1.28rem; }
-  .brand__mark { width: 38px; height: 38px; }
+  .brand__name { font-size: 1.26rem; }
+  .brand__sub { font-size: .54rem; letter-spacing: .16em; }
+  .brand__mark { width: 33px; height: 39px; }
 }
 
 /* ---------- Hero ---------- */
@@ -579,6 +576,73 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }
   font-weight: 400;
   color: var(--muted);
   margin-top: 2px;
+}
+
+/* ---------- About ---------- */
+.about__grid {
+  display: grid;
+  gap: clamp(26px, 4vw, 40px);
+  align-items: center;
+}
+.about__media {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.about__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.about__chip {
+  position: absolute;
+  left: clamp(12px, 3vw, 18px);
+  bottom: clamp(12px, 3vw, 18px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px 10px 11px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .95);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-md);
+  font-size: .78rem;
+  line-height: 1.3;
+}
+.about__chip svg { width: 20px; height: 20px; color: var(--green); flex: none; }
+.about__chip strong { display: block; color: var(--forest); font-size: .82rem; }
+.about__chip span span { color: var(--muted); }
+.about__body > p:not(.about__mission) { margin-top: 14px; color: var(--muted); }
+.about__body h2 { margin-bottom: 16px; }
+.about__mission {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 16px 20px;
+  border-left: 4px solid var(--yellow);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--yellow-soft);
+  color: var(--forest);
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+.about__mission span {
+  font-family: var(--font-body);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--brown);
+}
+
+@media (min-width: 900px) {
+  .about__grid { grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 64px); }
+  .about__media img { aspect-ratio: 5 / 4; }
 }
 
 /* ---------- Cards: why probiotics ---------- */
@@ -1178,9 +1242,23 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }
   .footer__grid { grid-template-columns: 1.4fr .8fr 1fr; gap: 48px; }
 }
 .footer .brand { color: #fff; margin-bottom: 16px; }
-.footer .brand__mark { background: rgba(255, 255, 255, .08); }
+.footer .brand__mark { width: 44px; height: 52px; }
 .footer .brand__sub { color: #8fb2a0; }
 .footer__about { max-width: 34ch; line-height: 1.7; }
+.footer__social { display: flex; gap: 10px; margin-top: 20px; }
+.footer__social a {
+  width: 41px;
+  height: 41px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .16);
+  color: #eaf3ec;
+  transition: background-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
+}
+.footer__social a:hover { background: var(--yellow); border-color: var(--yellow); color: var(--forest); transform: translateY(-2px); }
+.footer__social svg { width: 19px; height: 19px; }
 .footer h4 {
   color: #fff;
   font-family: var(--font-body);
