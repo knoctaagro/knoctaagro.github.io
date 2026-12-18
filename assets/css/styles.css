@@ -645,6 +645,58 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }
   .about__media img { aspect-ratio: 5 / 4; }
 }
 
+/* ---------- Legal pages ---------- */
+.header__back { display: none; }
+@media (max-width: 999px) {
+  .header__back { display: inline-flex; }
+}
+
+.legal-hero {
+  padding-block: clamp(36px, 5vw, 64px) 0;
+  background:
+    radial-gradient(900px 420px at 12% -10%, rgba(46, 139, 87, .10), transparent 62%),
+    radial-gradient(700px 360px at 92% 0%, rgba(246, 185, 59, .14), transparent 60%);
+}
+.legal-hero h1 {
+  margin-top: 16px;
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+}
+.legal__updated {
+  margin-top: 12px;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--brown);
+}
+.legal-section { padding-block: clamp(30px, 4vw, 52px) clamp(60px, 7vw, 96px); }
+.legal { max-width: 74ch; }
+.legal h2 {
+  margin-top: 34px;
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  line-height: 1.35;
+  color: var(--forest);
+}
+.legal h2:first-of-type { margin-top: 0; }
+.legal p,
+.legal li { color: var(--muted); line-height: 1.75; }
+.legal p { margin-top: 12px; }
+.legal strong { color: var(--forest); font-weight: 600; }
+.legal ul {
+  margin-top: 12px;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+.legal li { margin-top: 8px; }
+.legal li::marker { color: var(--green); }
+.legal a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.legal a:hover { color: var(--forest); }
+
 /* ---------- Cards: why probiotics ---------- */
 
 .cards-3 {
@@ -1259,6 +1311,13 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }
 }
 .footer__social a:hover { background: var(--yellow); border-color: var(--yellow); color: var(--forest); transform: translateY(-2px); }
 .footer__social svg { width: 19px; height: 19px; }
+.footer__legal { display: flex; flex-wrap: wrap; gap: 18px; }
+.footer__legal a {
+  color: rgba(255, 255, 255, .72);
+  font-size: .86rem;
+  transition: color .2s var(--ease);
+}
+.footer__legal a:hover { color: var(--yellow); }
 .footer h4 {
   color: #fff;
   font-family: var(--font-body);
